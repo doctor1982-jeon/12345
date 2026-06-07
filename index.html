@@ -1,0 +1,93 @@
+<!doctype html>
+<html class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기약분수 연습문제</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Noto Sans KR', sans-serif; }
+    .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; }
+    .fraction .num { border-bottom: 2px solid currentColor; padding: 0 6px 2px; }
+    .fraction .den { padding: 2px 6px 0; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto bg-gradient-to-br from-amber-50 to-orange-100 p-6 md:p-10">
+   <div class="max-w-2xl mx-auto">
+    <h1 id="title" class="text-3xl font-black text-orange-800 text-center mb-2">기약분수로 나타내기</h1>
+    <p class="text-center text-orange-600 mb-8 text-sm">다음 분수를 기약분수로 나타내세요.</p>
+    <div class="space-y-4" id="problems"></div><button onclick="toggleAnswers()" id="ansBtn" class="mt-8 block mx-auto bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full transition">정답 보기</button>
+   </div>
+  </div>
+  <script>
+const problems = [
+  {n:4, d:8, an:1, ad:2},
+  {n:6, d:9, an:2, ad:3},
+  {n:10, d:15, an:2, ad:3},
+  {n:12, d:18, an:2, ad:3},
+  {n:8, d:20, an:2, ad:5},
+  {n:14, d:21, an:2, ad:3},
+  {n:9, d:24, an:3, ad:8},
+  {n:15, d:25, an:3, ad:5},
+  {n:18, d:30, an:3, ad:5},
+  {n:16, d:36, an:4, ad:9},
+];
+
+const container = document.getElementById('problems');
+problems.forEach((p, i) => {
+  const div = document.createElement('div');
+  div.className = 'bg-white rounded-xl p-4 shadow-sm flex items-center justify-between';
+  div.innerHTML = `
+    <div class="flex items-center text-lg">
+      <span class="font-bold text-orange-700 mr-3">${i+1}.</span>
+      <span class="fraction"><span class="num">${p.n}</span><span class="den">${p.d}</span></span>
+      <span class="ml-2 text-gray-500">= ?</span>
+    </div>
+    <div class="answer hidden text-lg font-bold text-emerald-600">
+      <span class="fraction"><span class="num">${p.an}</span><span class="den">${p.ad}</span></span>
+    </div>`;
+  container.appendChild(div);
+});
+
+let showing = false;
+function toggleAnswers() {
+  showing = !showing;
+  document.querySelectorAll('.answer').forEach(el => el.classList.toggle('hidden', !showing));
+  document.getElementById('ansBtn').textContent = showing ? '정답 숨기기' : '정답 보기';
+}
+
+// Element SDK
+const defaultConfig = { page_title: '기약분수로 나타내기', background_color: '#fffbeb', text_color: '#9a3412', accent_color: '#ea580c', font_family: 'Noto Sans KR', font_size: 16 };
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    document.getElementById('title').textContent = config.page_title || defaultConfig.page_title;
+    const font = config.font_family || defaultConfig.font_family;
+    document.getElementById('app').style.fontFamily = `${font}, sans-serif`;
+    const size = config.font_size || defaultConfig.font_size;
+    document.getElementById('title').style.fontSize = `${size * 1.875}px`;
+    document.getElementById('app').style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color}, ${config.accent_color || defaultConfig.accent_color}22)`;
+    document.getElementById('title').style.color = config.text_color || defaultConfig.text_color;
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({background_color: v}); }},
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({text_color: v}); }},
+      { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({accent_color: v}); }},
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({font_family: v}); }},
+    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({font_size: v}); }},
+  }),
+  mapToEditPanelValues: (config) => new Map([["page_title", config.page_title || defaultConfig.page_title]])
+});
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a07b8d7a98dec8ba',t:'MTc4MDc5MjI3Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
